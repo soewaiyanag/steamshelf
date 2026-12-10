@@ -1,0 +1,149 @@
+import { Check } from "lucide-react";
+import { loadTrophies } from "@/lib/album";
+import { fmtDay, fmtInt, fmtPct, plural } from "@/lib/format";
+import { trophySummary } from "@/lib/stats";
+import type { Achievement, Game } from "@/lib/types";
+import { GameArt } from "./GameArt";
+
+const RARE = 10;
+/** Sets shown beside the latest unlocks; kept close to that list's length so the columns end together. */
+const SET_ROWS = 8;
+
+function Badge({ a }: { a: Achievement }) {
+  const rare = a.globalPct !== null && a.globalPct < RARE;
+  const img = a.icon ? (
+    <img src={a.icon} alt="" width={64} height={64} loading="lazy" className="badge-art" />
+  ) : (
+    <span className="badge-art badge-blank" aria-hidden="true" />
+  );
+  return <span className={`sticker badge-sticker${rare ? " is-highlight" : ""}`}>{img}</span>;
+}
+
+export async function Trophies({ steamid, games }: { steamid: string; games: Game[] }) {
+  const data = await loadTrophies(steamid, games);
+  const t = trophySummary(data);
+
+  if (data.scanned === 0 || data.sets.length === 0) {
+    return (
+      <header className="page-head">
+        <h2 id="trophies-title" className="display">Trophy page</h2>
+        <p className="lede">No achievements to show yet. Played games with achievements will fill this page.</p>
+      </header>
+    );
+  }
+
+  const open = t.sets.filter((x) => x.unlocked < x.total);
+  const closest = open[0];
+  const lede = [
+    `${fmtInt(t.unlocked)} achievements unlocked across ${plural(data.sets.length, "game")}.`,
+    t.perfect.length
+      ? `${plural(t.perfect.length, "set")} complete.`
+      : closest
+        ? `No set complete yet; ${closest.name} is closest at ${closest.unlocked} of ${closest.total}.`
+        : "",
+  ].join(" ");
+
+  return (
+    <>
+      <header className="page-head">
+        <h2 id="trophies-title" className="display">Trophy page</h2>
+        <p className="lede">{lede}</p>
+      </header>
+
+      {t.rarest.length > 0 && (
+        <>
+          <h3 className="sub-head">Rarest unlocks</h3>
+          <ol className="badge-grid">
+            {t.rarest.map((a) => (
+              <li key={`${a.appid}-${a.apiName}`} className="badge-item">
+                <Badge a={a} />
+                <span className="badge-text">
+                  <strong className="badge-name">{a.name}</strong>
+                  <span className="badge-game">{a.gameName}</span>
+                  <span className="badge-pct num">{fmtPct(a.globalPct)} of players</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      <div className="trophy-columns">
+        <div>
+          <h3 className="sub-head">Sets</h3>
+          <ul className="sets">
+            {t.sets.slice(0, SET_ROWS).map((x) => {
+              const done = x.unlocked === x.total;
+              return (
+                <li key={x.appid} className="set-row">
+                  <span className="set-art">
+                    <GameArt appid={x.appid} name={x.name} kind="capsule" className="set-img" eager />
+                  </span>
+                  <span className="set-body">
+                    <span className="set-name">{x.name}</span>
+                    <span className="meter" aria-hidden="true">
+                      <span className="meter-fill" style={{ width: `${(x.unlocked / x.total) * 100}%` }} />
+                    </span>
+                  </span>
+                  <span className="set-count num">
+                    {done ? (
+                      <span className="stamp">
+                        <Check aria-hidden="true" /> Complete
+                      </span>
+                    ) : (
+                      <>
+                        {x.unlocked}
+                        <span className="of">/{x.total}</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {t.sets.length > SET_ROWS && (
+            <p className="footnote">
+              {t.sets.length - SET_ROWS} more sets in the export. Sorted by how close each set is to complete.
+            </p>
+          )}
+        </div>
+
+        <div>
+          <h3 className="sub-head">Latest unlocks</h3>
+          <ol className="latest">
+            {t.latest.map((a) => (
+              <li key={`${a.appid}-${a.apiName}`}>
+                {a.icon ? (
+                  <img src={a.icon} alt="" width={40} height={40} loading="lazy" className="latest-icon" />
+                ) : (
+                  <span className="latest-icon badge-blank" aria-hidden="true" />
+                )}
+                <span>
+                  <strong>{a.name}</strong>
+                  <span className="latest-meta">
+                    {a.gameName} · {fmtDay(a.unlockedAt)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <p className="footnote">
+        Checked the {plural(data.scanned, "most played game")} with achievements
+        {data.failed ? `; ${data.failed} couldn't be reached and will retry` : ""}. The export covers every played
+        game. A blue outline marks achievements fewer than {RARE}% of players have.
+      </p>
+    </>
+  );
+}
+
+export function TrophiesFallback() {
+  return (
+    <header className="page-head">
+      <h2 id="trophies-title" className="display">Trophy page</h2>
+      <p className="lede">Collecting achievements from Steam…</p>
+    </header>
+  );
+}

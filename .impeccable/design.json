@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Steamshelf",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Client Navy",
+        "canonical": "#1b2838",
+        "oklch": "oklch(27.3% 0.035 254.1)",
+        "tonalRamp": [
+          "#070c11",
+          "#1e262f",
+          "#394350",
+          "#556373",
+          "#758496",
+          "#9aa6b6",
+          "#c0cad7",
+          "#e8eff8"
+        ]
+      },
+      "page-deep": {
+        "role": "neutral",
+        "displayName": "Night Bar",
+        "canonical": "#171a21",
+        "oklch": "oklch(21.8% 0.015 266.9)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#3f4248",
+          "#5e6169",
+          "#7f828b",
+          "#a2a5ac",
+          "#c6c9cf",
+          "#eceef3"
+        ]
+      },
+      "page-print": {
+        "role": "neutral",
+        "displayName": "Raised Slate",
+        "canonical": "#223247",
+        "oklch": "oklch(31.3% 0.044 255.5)",
+        "tonalRamp": [
+          "#060b13",
+          "#1d2631",
+          "#364353",
+          "#526378",
+          "#73849a",
+          "#98a6ba",
+          "#bfcada",
+          "#e7effb"
+        ]
+      },
+      "page-print-hover": {
+        "role": "neutral",
+        "displayName": "Lit Slate",
+        "canonical": "#2c425c",
+        "oklch": "oklch(37.3% 0.053 253.2)",
+        "tonalRamp": [
+          "#050c14",
+          "#1a2634",
+          "#334357",
+          "#4e637d",
+          "#6e849f",
+          "#94a7be",
+          "#bccbdd",
+          "#e4f0fd"
+        ],
+        "note": "Hardcoded in globals.css (.btn:hover, .chip:hover), not a custom property."
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Chart Well",
+        "canonical": "#16202d",
+        "oklch": "oklch(24.0% 0.029 255.2)",
+        "tonalRamp": [
+          "#080b10",
+          "#20262d",
+          "#3a434e",
+          "#576270",
+          "#788392",
+          "#9ca6b3",
+          "#c2cad4",
+          "#e9eff7"
+        ]
+      },
+      "print-line": {
+        "role": "neutral",
+        "displayName": "Slot Line Steel",
+        "canonical": "#557591",
+        "oklch": "oklch(54.9% 0.057 245.5)",
+        "tonalRamp": [
+          "#040c15",
+          "#172734",
+          "#2e4458",
+          "#48657e",
+          "#6886a0",
+          "#8fa8bf",
+          "#b8ccde",
+          "#e2f1fe"
+        ]
+      },
+      "print-hair": {
+        "role": "neutral",
+        "displayName": "Hairline Navy",
+        "canonical": "#26364a",
+        "oklch": "oklch(32.8% 0.042 254.4)",
+        "tonalRamp": [
+          "#060c12",
+          "#1d2631",
+          "#374353",
+          "#536377",
+          "#738499",
+          "#98a6b9",
+          "#bfcad9",
+          "#e7effa"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Frost White",
+        "canonical": "#f1f5f9",
+        "oklch": "oklch(96.8% 0.007 247.9)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242527",
+          "#404245",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a8",
+          "#c7c9cc",
+          "#edeff0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Mist Blue-Gray",
+        "canonical": "#c7d5e0",
+        "oklch": "oklch(86.6% 0.022 241.4)",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3b434a",
+          "#58636c",
+          "#78848d",
+          "#9da7ae",
+          "#c2cad1",
+          "#e9eff4"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Pewter",
+        "canonical": "#8f98a0",
+        "oklch": "oklch(67.5% 0.016 244.8)",
+        "tonalRamp": [
+          "#090b0e",
+          "#212629",
+          "#3d4348",
+          "#5b6269",
+          "#7b838b",
+          "#9fa6ac",
+          "#c4cacf",
+          "#ebeff3"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Client Sky Blue",
+        "canonical": "#66c0f4",
+        "oklch": "oklch(77.2% 0.114 236.2)",
+        "tonalRamp": [
+          "#000d17",
+          "#00293d",
+          "#014867",
+          "#066994",
+          "#398bb8",
+          "#6eaed4",
+          "#a0d1ef",
+          "#def2ff"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Pale Sky",
+        "canonical": "#8fd1f7",
+        "oklch": "oklch(83.0% 0.086 234.5)",
+        "tonalRamp": [
+          "#000d17",
+          "#06293a",
+          "#19475f",
+          "#2d6887",
+          "#508aab",
+          "#7dacc8",
+          "#aacfe5",
+          "#ddf2ff"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Ink Navy",
+        "canonical": "#0e1a26",
+        "oklch": "oklch(21.3% 0.029 249.4)",
+        "tonalRamp": [
+          "#070c10",
+          "#1f262d",
+          "#39434e",
+          "#566370",
+          "#768492",
+          "#9ba6b3",
+          "#c1cad4",
+          "#e8eff7"
+        ]
+      },
+      "tier-played": {
+        "role": "secondary",
+        "displayName": "Harbor Blue",
+        "canonical": "#2e6a99",
+        "oklch": "oklch(50.7% 0.097 245.2)",
+        "tonalRamp": [
+          "#000c1a",
+          "#08273f",
+          "#1b4566",
+          "#306690",
+          "#5288b4",
+          "#7eaad0",
+          "#abceec",
+          "#e2f1fe"
+        ],
+        "projectScale": [
+          "#2e6a99",
+          "#4a9fd8",
+          "#9fd6fa"
+        ],
+        "note": "Validated ordinal single-hue ramp on #1b2838; light end = most hours."
+      },
+      "tier-hooked": {
+        "role": "secondary",
+        "displayName": "Open Sky",
+        "canonical": "#4a9fd8",
+        "oklch": "oklch(67.4% 0.118 241.0)",
+        "tonalRamp": [
+          "#000d18",
+          "#02283f",
+          "#07466a",
+          "#126798",
+          "#3d8abd",
+          "#71acd7",
+          "#a1d0f2",
+          "#e0f1fe"
+        ],
+        "note": "Validated ordinal single-hue ramp on #1b2838; light end = most hours."
+      },
+      "tier-obsessed": {
+        "role": "secondary",
+        "displayName": "Ice Blue",
+        "canonical": "#9fd6fa",
+        "oklch": "oklch(85.1% 0.076 237.5)",
+        "tonalRamp": [
+          "#000d17",
+          "#0d2838",
+          "#22465d",
+          "#386784",
+          "#5989a7",
+          "#84abc5",
+          "#afcee3",
+          "#def2ff"
+        ],
+        "note": "Validated ordinal single-hue ramp on #1b2838; light end = most hours."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Hover-Card Paper",
+        "canonical": "#dfe6ec",
+        "oklch": "oklch(92.1% 0.011 243.7)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222528",
+          "#3e4346",
+          "#5c6267",
+          "#7d8388",
+          "#a1a6aa",
+          "#c6cacd",
+          "#eceff1"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Card Ink",
+        "canonical": "#16202d",
+        "oklch": "oklch(24.0% 0.029 255.2)",
+        "tonalRamp": [
+          "#080b10",
+          "#20262d",
+          "#3a434e",
+          "#576270",
+          "#788392",
+          "#9ca6b3",
+          "#c2cad4",
+          "#e9eff7"
+        ]
+      },
+      "paper-ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#4a5b6c",
+        "oklch": "oklch(46.4% 0.035 248.6)",
+        "tonalRamp": [
+          "#070c11",
+          "#1d262f",
+          "#374350",
+          "#536373",
+          "#748495",
+          "#99a7b5",
+          "#bfcbd6",
+          "#e7f0f8"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Card Rule",
+        "canonical": "#c2ced8",
+        "oklch": "oklch(84.5% 0.019 243.0)",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3c4349",
+          "#59636b",
+          "#7a848c",
+          "#9ea6ae",
+          "#c3cad0",
+          "#eaeff3"
+        ]
+      },
+      "cat-1": {
+        "role": "tertiary",
+        "displayName": "Categorical Azure",
+        "canonical": "#338ced",
+        "oklch": "oklch(63.6% 0.168 253.6)",
+        "tonalRamp": [
+          "#000b1f",
+          "#02254a",
+          "#06427c",
+          "#0260b5",
+          "#3584db",
+          "#6aa8f2",
+          "#a5cdfd",
+          "#e4f0ff"
+        ],
+        "note": "Validated categorical set on panel #16202d (dark mode, all checks pass). Requires a visible legend and labels."
+      },
+      "cat-2": {
+        "role": "tertiary",
+        "displayName": "Categorical Ember",
+        "canonical": "#e76624",
+        "oklch": "oklch(66.1% 0.177 43.7)",
+        "tonalRamp": [
+          "#1a0400",
+          "#421501",
+          "#6f2903",
+          "#9f400a",
+          "#ce5a1f",
+          "#e9885d",
+          "#fdb698",
+          "#ffe9e1"
+        ],
+        "note": "Validated categorical set on panel #16202d (dark mode, all checks pass). Requires a visible legend and labels."
+      },
+      "cat-3": {
+        "role": "tertiary",
+        "displayName": "Categorical Teal",
+        "canonical": "#00a888",
+        "oklch": "oklch(65.2% 0.126 172.7)",
+        "tonalRamp": [
+          "#000f0a",
+          "#032d23",
+          "#004e3e",
+          "#04725c",
+          "#0b987b",
+          "#60b89f",
+          "#97d9c4",
+          "#ccfbeb"
+        ],
+        "note": "Validated categorical set on panel #16202d (dark mode, all checks pass). Requires a visible legend and labels."
+      },
+      "cat-4": {
+        "role": "tertiary",
+        "displayName": "Categorical Amber",
+        "canonical": "#d28e05",
+        "oklch": "oklch(69.8% 0.146 74.8)",
+        "tonalRamp": [
+          "#130900",
+          "#342101",
+          "#5a3b05",
+          "#835701",
+          "#ae7503",
+          "#cd9b50",
+          "#eac28a",
+          "#feebd3"
+        ],
+        "note": "Validated categorical set on panel #16202d (dark mode, all checks pass). Requires a visible legend and labels."
+      },
+      "cat-ink": {
+        "role": "tertiary",
+        "displayName": "Segment Ink",
+        "canonical": "#0e141b",
+        "oklch": "oklch(18.9% 0.017 252.6)",
+        "tonalRamp": [
+          "#090b0e",
+          "#22252a",
+          "#3d4349",
+          "#5b626a",
+          "#7c838c",
+          "#9fa6ad",
+          "#c5cad0",
+          "#ebeff3"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Soft Coral",
+        "canonical": "#ff9b8f",
+        "oklch": "oklch(78.9% 0.122 27.5)",
+        "tonalRamp": [
+          "#1c0202",
+          "#411411",
+          "#6a2b26",
+          "#96453d",
+          "#bc665d",
+          "#d98f85",
+          "#f4b8b0",
+          "#ffe9e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The cover's completion figure in accent; featured game's hours at a smaller clamp."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Album page titles, owner name, message-page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-heads inside a page and chart panel titles."
+      },
+      "nameplate": {
+        "displayName": "Nameplate",
+        "purpose": "Condensed game names under stickers and in dealt pack cards."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Number badges and slot numbers; always tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; ledes at 1.05rem held to a 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, legend items, bar labels, button and chip text."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Chart captions, footnotes, meta lines and hover-card text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system is flat: no element casts a shadow. Depth is a step in navy value."
+      },
+      {
+        "name": "stroke-inset",
+        "value": "inset 0 0 0 1.5px var(--print-line)",
+        "purpose": "Full-perimeter outline for empty slots, the selected legend item and pack card frames. A border, not elevation."
+      },
+      {
+        "name": "highlight-outline",
+        "value": "outline: 2px solid var(--accent); outline-offset: 2px",
+        "purpose": "Top-ranked sticker and rare achievements, in place of foil."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--accent); outline-offset: 3px",
+        "purpose": "Global keyboard focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for every state change and entrance."
+      },
+      {
+        "name": "ease-in-drop",
+        "value": "cubic-bezier(0.5, 0, 0.75, 0)",
+        "purpose": "The pack body falling away after the tear."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Background and color changes on buttons, chips, legend items, slots."
+      },
+      {
+        "name": "hover-lift",
+        "value": "200ms; translateY(-3px) brightness(1.12)",
+        "purpose": "Sticker tiles on hover (the packet lifts 4px, brightness 1.1)."
+      },
+      {
+        "name": "tip-in",
+        "value": "120ms; from opacity 0, translateY(3px)",
+        "purpose": "Hover card appearance."
+      },
+      {
+        "name": "stick-in",
+        "value": "520ms; from translateY(-4px) scale(1.12) opacity 0; stagger 9ms per slot, capped at 520ms, +120ms",
+        "purpose": "Played checklist slots settling into place on load."
+      },
+      {
+        "name": "tear-top",
+        "value": "460ms; to translate(28px, -46px) rotate(14deg) opacity 0",
+        "purpose": "Pack top strip tearing away."
+      },
+      {
+        "name": "drop-body",
+        "value": "620ms, 220ms delay",
+        "purpose": "Pack body dropping 60px and fading."
+      },
+      {
+        "name": "deal",
+        "value": "640ms; from translateY(70px) rotate(fan) scale(0.82), overshoot -14px at 60%, land flat; stagger 90ms +260ms",
+        "purpose": "Three backlog cards dealt from the pack; fan angles -5deg, 0.5deg, 5deg."
+      },
+      {
+        "name": "slot-wait",
+        "value": "1.4s ease-in-out infinite; stagger 70ms",
+        "purpose": "Loading state: empty slots pulse toward tier-played."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 1ms; scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "860px"
+      },
+      {
+        "name": "trophies",
+        "value": "900px"
+      },
+      {
+        "name": "xl",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action in a context: Open a pack, Open another pack, Play.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg> Open a pack</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem 1rem; border-radius: 8px; border: 0; font: 600 0.95rem/1.2 var(--font-text), 'Public Sans', sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { width: 1.05em; height: 1.05em; } .ds-btn-primary { background: var(--accent, #66c0f4); color: var(--accent-ink, #0e1a26); } .ds-btn-primary:hover { background: var(--accent-hover, #8fd1f7); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-btn[disabled] { opacity: 0.6; cursor: progress; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions: Store page, Show all, export.",
+      "html": "<button class=\"ds-btn-secondary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg> Store page</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem 1rem; border-radius: 8px; border: 0; background: var(--page-print, #223247); color: var(--ink, #f1f5f9); font: 600 0.95rem/1.2 var(--font-text), 'Public Sans', sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary svg { width: 1.05em; height: 1.05em; } .ds-btn-secondary:hover { background: #2c425c; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input on Night Bar with a steel border; the index search carries a drawn icon.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-field\" type=\"search\" placeholder=\"Search games\"></label>",
+      "css": ".ds-search { position: relative; display: inline-flex; align-items: center; } .ds-search svg { position: absolute; left: 0.75rem; width: 1rem; height: 1rem; color: var(--ink-3, #8f98a0); pointer-events: none; } .ds-field { min-height: 2.5rem; width: 20rem; padding: 0.5rem 0.8rem 0.5rem 2.25rem; border-radius: 8px; border: 1.5px solid var(--print-line, #557591); background: var(--page-deep, #171a21); color: var(--ink, #f1f5f9); font: 500 0.95rem/1.2 var(--font-text), 'Public Sans', sans-serif; } .ds-field::placeholder { color: var(--ink-3, #8f98a0); } .ds-field:focus-visible { outline: 2px solid var(--accent, #66c0f4); outline-offset: 1px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Single-select filter with tier swatch and count; pressed fills with the accent.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All <span class=\"ds-num\">412</span></button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-swatch\"></span>Obsessed, 100 h or more <span class=\"ds-num\">9</span></button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; } .ds-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.1rem; padding: 0.3rem 0.75rem; border-radius: 4px; border: 0; background: var(--page-print, #223247); color: var(--ink-2, #c7d5e0); font: 600 0.85rem/1.2 var(--font-text), 'Public Sans', sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-chip:hover { background: #2c425c; color: var(--ink, #f1f5f9); } .ds-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-chip[aria-pressed='true'] { background: var(--accent, #66c0f4); color: var(--accent-ink, #0e1a26); } .ds-swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; background: var(--tier-obsessed, #9fd6fa); } .ds-num { font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Sticky Night Bar with the slot-mark wordmark and in-page links that turn accent on hover.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-wordmark\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 30.8 15.4\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"8.78\" height=\"6.6\" rx=\"1.1\" fill=\"var(--tier-obsessed)\"/><rect x=\"10.98\" y=\"0\" width=\"8.78\" height=\"6.6\" rx=\"1.1\" fill=\"var(--tier-hooked)\"/><rect x=\"21.96\" y=\"0\" width=\"8.78\" height=\"6.6\" rx=\"1.1\" fill=\"var(--tier-hooked)\"/><rect x=\"0\" y=\"8.8\" width=\"8.78\" height=\"6.6\" rx=\"1.1\" fill=\"var(--tier-played)\"/><rect x=\"11.58\" y=\"9.4\" width=\"7.58\" height=\"5.4\" rx=\"1.1\" fill=\"none\" stroke=\"var(--print-line)\" stroke-width=\"1.2\"/><rect x=\"22.56\" y=\"9.4\" width=\"7.58\" height=\"5.4\" rx=\"1.1\" fill=\"none\" stroke=\"var(--print-line)\" stroke-width=\"1.2\"/></svg>Steamshelf</a><nav class=\"ds-topnav\"><a href=\"#\">Checklist</a><a href=\"#\">Most played</a><a href=\"#\">Taste</a><a href=\"#\">Trophies</a><a href=\"#\">Packs</a><a href=\"#\">Index</a></nav></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; padding: 0 1.5rem; background: var(--page-deep, #171a21); border-bottom: 1px solid var(--print-hair, #26364a); } .ds-wordmark { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink, #f1f5f9); text-decoration: none; font-family: var(--font-display), 'Archivo', sans-serif; font-stretch: 112%; font-weight: 850; font-size: 1.05rem; letter-spacing: -0.01em; } .ds-mark { width: 1.6rem; height: auto; } .ds-topnav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; } .ds-topnav a { color: var(--ink-2, #c7d5e0); text-decoration: none; font: 600 0.9rem/1.2 var(--font-text), 'Public Sans', sans-serif; padding: 0.35rem 0; } .ds-topnav a:hover { color: var(--accent, #66c0f4); } .ds-topnav a:focus-visible, .ds-wordmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }"
+    },
+    {
+      "name": "Checklist Slots",
+      "kind": "custom",
+      "refersTo": "slot-played",
+      "description": "Signature: every game a numbered 4:3 slot filled by tier (empty, hatched, then deep to light blue).",
+      "html": "<div class=\"ds-checklist\"><span class=\"ds-slot ds-t5\"><b>1</b></span><span class=\"ds-slot ds-t5\"><b>2</b></span><span class=\"ds-slot ds-t4\"><b>3</b></span><span class=\"ds-slot ds-t4 ds-active\"><b>4</b></span><span class=\"ds-slot ds-t3\"><b>5</b></span><span class=\"ds-slot ds-t3\"><b>6</b></span><span class=\"ds-slot ds-t2\"><b>7</b></span><span class=\"ds-slot ds-t1\"><b>8</b></span><span class=\"ds-slot ds-t1\"><b>9</b></span><span class=\"ds-slot ds-t1\"><b>10</b></span></div>",
+      "css": ".ds-checklist { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; } .ds-slot { display: grid; place-items: end start; aspect-ratio: 4 / 3; border-radius: 4px; cursor: pointer; transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slot b { padding: 0 0 3px 5px; font: 700 0.72rem/1 var(--font-display), 'Archivo', sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; color: var(--ink, #f1f5f9); } .ds-t1 { box-shadow: inset 0 0 0 1.5px var(--print-line, #557591); } .ds-t1 b { color: var(--ink-3, #8f98a0); } .ds-t2 { box-shadow: inset 0 0 0 1.5px var(--tier-played, #2e6a99); background-color: rgba(46, 106, 153, 0.18); background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1l2-2M0 6l6-6M5 7l2-2' stroke='%232e6a99' stroke-width='1.6'/%3E%3C/svg%3E\"); } .ds-t2 b { color: var(--ink-2, #c7d5e0); margin: 0 0 3px 3px; padding: 2px 3px 1px; background: var(--page, #1b2838); border-radius: 2px; } .ds-t3 { background: var(--tier-played, #2e6a99); } .ds-t4 { background: var(--tier-hooked, #4a9fd8); } .ds-t5 { background: var(--tier-obsessed, #9fd6fa); } .ds-t4 b, .ds-t5 b { color: var(--accent-ink, #0e1a26); } .ds-slot:hover, .ds-active { transform: scale(1.1); outline: 2px solid var(--ink, #f1f5f9); outline-offset: 1px; }"
+    },
+    {
+      "name": "Sticker with Nameplate",
+      "kind": "card",
+      "refersTo": "sticker",
+      "description": "Game art at 460:215 with 4px corners, an accent rank badge, a condensed nameplate and tabular hours; lifts 3px on hover.",
+      "html": "<a class=\"ds-sticker-link\" href=\"#\"><span class=\"ds-sticker\"><span class=\"ds-art\">Hollow Knight</span></span><span class=\"ds-plate\"><span class=\"ds-badge\">2</span><span class=\"ds-name\">Hollow Knight</span><span class=\"ds-hours\">142 h</span></span></a>",
+      "css": ".ds-sticker-link { display: block; width: 14rem; color: var(--ink, #f1f5f9); text-decoration: none; } .ds-sticker { display: block; border-radius: 4px; overflow: hidden; background: var(--panel, #16202d); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 460 / 215; background: var(--page-print, #223247); font: 700 0.95rem/1.1 var(--font-display), 'Archivo', sans-serif; font-stretch: 75%; } .ds-sticker-link:hover .ds-sticker { transform: translateY(-3px); filter: brightness(1.12); } .ds-sticker-link:hover .ds-name { text-decoration: underline; text-decoration-color: var(--accent, #66c0f4); text-underline-offset: 0.18em; } .ds-sticker-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; } .ds-plate { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.75rem; } .ds-badge { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 0.35rem; border-radius: 3px; background: var(--accent, #66c0f4); color: var(--accent-ink, #0e1a26); font: 800 0.85rem/1 var(--font-display), 'Archivo', sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; } .ds-name { flex: 1; font: 700 1.02rem/1.15 var(--font-display), 'Archivo', sans-serif; font-stretch: 75%; letter-spacing: 0.005em; } .ds-hours { color: var(--ink-2, #c7d5e0); font: 600 0.9rem/1.2 var(--font-text), 'Public Sans', sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Chart Panel",
+      "kind": "card",
+      "refersTo": "info-card",
+      "description": "Chart Well panel with a title, caption and accent single-series bars labelled with values.",
+      "html": "<div class=\"ds-panel\"><h3>Most played genres</h3><p class=\"ds-caption\">Hours across your 60 most-played games.</p><div class=\"ds-bars\"><div class=\"ds-row\"><span class=\"ds-label\">Action</span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:88%\"></span><span class=\"ds-val\">612 h</span></span></div><div class=\"ds-row\"><span class=\"ds-label\">RPG</span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:54%\"></span><span class=\"ds-val\">371 h</span></span></div><div class=\"ds-row\"><span class=\"ds-label\">Strategy</span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:21%\"></span><span class=\"ds-val\">140 h</span></span></div></div></div>",
+      "css": ".ds-panel { max-width: 28rem; padding: 1.5rem; border-radius: 4px; background: var(--panel, #16202d); color: var(--ink, #f1f5f9); } .ds-panel h3 { margin: 0; font: 750 1.1rem/1.2 var(--font-display), 'Archivo', sans-serif; letter-spacing: -0.005em; } .ds-caption { margin: 0.25rem 0 0; color: var(--ink-2, #c7d5e0); font-size: 0.85rem; } .ds-bars { display: grid; gap: 0.15rem; margin-top: 1.25rem; } .ds-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding: 0.35rem 0.4rem; margin-inline: -0.4rem; border-radius: 6px; } .ds-row:hover { background: var(--page-print, #223247); } .ds-label { font-size: 0.9rem; font-weight: 600; } .ds-track { display: flex; align-items: center; gap: 0.5rem; } .ds-fill { height: 16px; border-radius: 0 4px 4px 0; background: var(--accent, #66c0f4); max-width: calc(100% - 3.75rem); } .ds-val { color: var(--ink-2, #c7d5e0); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Hover Card",
+      "kind": "custom",
+      "refersTo": "hover-card",
+      "description": "Light store-style tooltip over the dark ground; pinned state adds drawn actions.",
+      "html": "<div class=\"ds-tip\"><span class=\"ds-tip-row\"><span class=\"ds-tip-badge\">4</span><strong>Hades</strong></span><span class=\"ds-muted\">86 h · last played March 2026</span><span class=\"ds-muted\">Hooked, 20 to 100 h</span><span class=\"ds-tip-actions\"><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg> Play</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg> Store page</a></span></div>",
+      "css": ".ds-tip { display: grid; gap: 0.25rem; width: 15rem; padding: 0.6rem 0.75rem; border-radius: 4px; background: var(--paper, #dfe6ec); color: var(--paper-ink, #16202d); font: 400 0.85rem/1.35 var(--font-text), 'Public Sans', sans-serif; animation: ds-tip-in 120ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes ds-tip-in { from { opacity: 0; transform: translateY(3px); } } .ds-tip-row { display: flex; align-items: center; gap: 0.5rem; } .ds-tip-badge { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border-radius: 3px; background: var(--accent, #66c0f4); color: var(--accent-ink, #0e1a26); font: 800 0.85rem/1 var(--font-display), 'Archivo', sans-serif; font-stretch: 80%; } .ds-muted { color: var(--paper-ink-2, #4a5b6c); } .ds-tip-actions { display: flex; gap: 0.25rem; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--paper-line, #c2ced8); } .ds-tip-actions a { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.45rem; border-radius: 5px; color: var(--paper-ink, #16202d); font-weight: 600; font-size: 0.8rem; text-decoration: none; } .ds-tip-actions a:hover { background: var(--paper-line, #c2ced8); } .ds-tip-actions a:focus-visible { outline: 2px solid var(--paper-ink, #16202d); outline-offset: 1px; } .ds-tip-actions svg { width: 0.95rem; height: 0.95rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Album in the Client",
+    "overview": "Steamshelf is a sticker album printed inside the chrome of a dark game client. The ground is flat navy, the bars are near-black, and every owned game is a sticker: game art cut to a 4px corner, laid on a darker well, numbered by hours played. Nothing is lit, glossy or tilted. Depth is a step in navy value, and attention is one light blue.\n\nDensity follows the collection. The checklist shows every game at once, so slots shrink as the library grows, while the sections that follow (most played, taste, lately, trophies, packs, index) open up into generous bands, each a page of the album with its own wide title. The type does the album's printing: a wide, extra-bold Archivo for page titles and figures, the same family condensed for nameplates and slot numbers, and Public Sans for everything read as a sentence.\n\nThe look follows the owner's instruction: dark, flat and Steam-like, not green. It borrows the client's navy and its light-blue accent and nothing else. There are no Steam or Valve logos, wordmarks or icons, and no foil, sheen, glow or shadow standing in for the collectible feel. Hover cards are the one light surface, like a store hover card over the dark ground.",
+    "keyCharacteristics": [
+      "Flat navy ground in three stepped values; no shadows, gradients or blur.",
+      "One accent, light blue, reserved for figures, the primary action, selection and the top tier.",
+      "Playtime encoded as a single blue ramp: empty outline, hatched, then deep to light fills.",
+      "Game art tiles at the store's own ratios with 4px corners, never framed or tilted.",
+      "Archivo at two widths (wide titles, condensed nameplates) with Public Sans for reading.",
+      "Light blue-gray hover cards over the dark ground.",
+      "One authored motion moment: the pack tears and deals three cards that land flat."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Light blue is the only accent in the interface. It marks a number that matters, the action to take, what is selected, or the top of the collection; if an element is none of these, it is not blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ramp Rule",
+        "body": "Playtime is always the tier ramp: an empty Slot Line Steel outline for not started, a hatched Harbor Blue stroke for tried, then Harbor Blue, Open Sky and Ice Blue fills. Lighter always means more hours. Legend swatches, checklist slots and index tags share the same five fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legend Required Rule",
+        "body": "The categorical platform colors appear only inside a chart panel, always with a visible legend and value labels. They never color chrome, buttons or text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Archivo wide (112%) is for titles and figures; Archivo condensed (75 to 85%) is for nameplates, badges and slot numbers; anything read as a sentence is Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number in a slot, badge, chart, legend count or table uses tabular figures, so columns of hours line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stepped Navy Rule",
+        "body": "To separate a surface, move it one step lighter or darker in the navy set. Never add a shadow, glow or gradient to do it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Outline, Not Foil Rule",
+        "body": "The top-ranked sticker and rare achievements (under 10% of players) get a flat 2px accent outline at a 2px offset. Collectible status is never shown with sheen, foil gradients or glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Four Pixel Rule",
+        "body": "Anything that is a sticker or sits on the page as a printed object takes a 4px corner. Only interactive controls step up to 8px.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** ground every band in Client Navy (#1b2838), put bars, footer and the packs band on Night Bar (#171a21), and sink charts into Chart Well (#16202d).",
+      "**Do** reserve Client Sky Blue (#66c0f4) for figures, the primary action, selection, rare items and focus, with Deep Ink Navy (#0e1a26) text on it.",
+      "**Do** encode playtime only with the tier ramp, lighter meaning more hours, and keep its legend visible with counts.",
+      "**Do** keep game art at its store ratio (460:215 or 231:87) with 4px corners, and print the condensed name as the fallback when art is missing.",
+      "**Do** use the light hover card (#dfe6ec with #16202d text) for tooltips over the dark ground.",
+      "**Do** pair the categorical platform colors with a visible legend and value labels, and label segments in #0e141b.",
+      "**Do** use drawn line icons (one stroke set, about 1em) inside buttons and hover-card actions.",
+      "**Do** theme the browser surfaces: accent selection with Deep Ink Navy text, an accent caret, a Slot Line Steel scrollbar on Night Bar, and a 2px accent focus ring at a 3px offset.",
+      "**Do** collapse all motion to 1ms and smooth scrolling to instant under reduced motion."
+    ],
+    "donts": [
+      "**Don't** add shadows, gradients, glass, glow or foil sheen; separation comes from a step in navy value.",
+      "**Don't** introduce a second interface accent or a green theme; the owner replaced green with this navy and blue.",
+      "**Don't** use Steam or Valve logos, wordmarks or icons anywhere.",
+      "**Don't** tilt or rotate stickers at rest; rotation exists only mid-flight in the pack's deal and every card lands flat.",
+      "**Don't** set Pewter (#8f98a0) text on Raised Slate (#223247) or lighter; it falls below 4.5:1 there.",
+      "**Don't** put a kicker or eyebrow label above a heading; the headline stands alone.",
+      "**Don't** use a system face for display type; Archivo is self-hosted and carries every title and figure."
+    ]
+  }
+}

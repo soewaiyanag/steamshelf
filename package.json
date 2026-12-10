@@ -1,14 +1,18 @@
 {
-  "name": "steam-stats",
+  "name": "steamshelf",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "node --env-file=.env.local scripts/check-steam.ts",
+    "export": "node --env-file=.env.local scripts/export-library.ts",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
+    "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

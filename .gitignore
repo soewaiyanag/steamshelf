@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal library exports
+/exports
+
+# impeccable review captures (contain personal data, regenerated on demand)
+/.impeccable/review
