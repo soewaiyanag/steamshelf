@@ -42,7 +42,6 @@
   --paper: #dfe6ec;
   --paper-ink: #16202d;
   --paper-ink-2: #4a5b6c;
-  --paper-line: #c2ced8;
 
   /* charts */
   --series: var(--accent);
@@ -761,7 +760,7 @@ a:hover { text-decoration-color: var(--accent); }
 .message-fix { margin-top: 1rem; max-width: var(--measure); }
 .message-lookup { margin-top: 2rem; }
 .setup-steps { list-style: decimal; padding-left: 1.25rem; margin-top: 1rem; display: grid; gap: 0.5rem; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--raise); padding: 0.1em 0.35em; border-radius: 4px; }
+code { font-family: ui-monospace, monospace; font-size: 0.9em; background: var(--raise); padding: 0.1em 0.35em; border-radius: 4px; }
 
 /* ---------- small screens ---------- */
 
