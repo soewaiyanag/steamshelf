@@ -41,7 +41,7 @@ The library itself is the subject: every owned game is shown at once, so the gap
 
 ## Brand Commitments
 
-- Not affiliated with Valve. The look follows the owner's instruction to be dark, flat and Steam-like (navy ground, light-blue accent), but uses no Steam or Valve logos, wordmarks or icons, and the footer states there is no affiliation.
+- Not affiliated with Valve. The look follows the owner's instruction to be dark and Steam-like with depth allowed (near-black navy ground, light-blue accent, the games' own art for light and color), but uses no Steam or Valve logos, wordmarks or icons, and the footer states there is no affiliation.
 - Reference the user pointed to: impeccable.style (avoid generic AI-generated UI tells).
 
 ## Evidence on Hand

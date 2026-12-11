@@ -115,7 +115,7 @@ export async function AlbumView({ input, exportId }: { input: string; exportId: 
         {played[1] && <Backlight art={played[1].art} appid={played[1].appid} />}
         <div className="shell">
           <Suspense fallback={<TasteFallback />}>
-            <Taste games={games} />
+            <Taste games={games} art={art} />
           </Suspense>
           <Habits s={s} />
         </div>

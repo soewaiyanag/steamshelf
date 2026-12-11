@@ -38,10 +38,10 @@ export function Habits({ s }: { s: LibrarySummary }) {
         <SegmentedBar
           label="Playtime by device"
           segments={[
-            { key: "windows", label: "Windows", value: p.windows, color: "var(--cat-1)", ink: "var(--cat-ink)", display: fmtHours(p.windows) },
-            { key: "mac", label: "Mac", value: p.mac, color: "var(--cat-2)", ink: "var(--cat-ink)", display: fmtHours(p.mac) },
-            { key: "linux", label: "Linux", value: p.linux, color: "var(--cat-3)", ink: "var(--cat-ink)", display: fmtHours(p.linux) },
-            { key: "deck", label: "Steam Deck", value: p.deck, color: "var(--cat-4)", ink: "var(--cat-ink)", display: fmtHours(p.deck) },
+            { key: "windows", label: "Windows", value: p.windows, color: "var(--dev-1)", ink: "var(--accent-ink)", display: fmtHours(p.windows) },
+            { key: "mac", label: "Mac", value: p.mac, color: "var(--dev-2)", ink: "var(--accent-ink)", display: fmtHours(p.mac) },
+            { key: "linux", label: "Linux", value: p.linux, color: "var(--dev-3)", ink: "var(--ink)", display: fmtHours(p.linux) },
+            { key: "deck", label: "Steam Deck", value: p.deck, color: "var(--dev-4)", ink: "var(--accent-ink)", display: fmtHours(p.deck) },
           ]}
         />
         <p className="panel-figure">

@@ -11,14 +11,21 @@ const RARE = 10;
 /** Sets shown beside the latest unlocks; kept close to that list's length so the columns end together. */
 const SET_ROWS = 8;
 
+/** Rarity tiers by share of players: the rarer, the brighter the badge is lit. */
+function rarity(pct: number | null) {
+  if (pct === null || pct >= RARE) return "";
+  if (pct < 2) return " is-ultra";
+  if (pct < 5) return " is-epic";
+  return " is-rare";
+}
+
 function Badge({ a }: { a: Achievement }) {
-  const rare = a.globalPct !== null && a.globalPct < RARE;
   const img = a.icon ? (
     <img src={a.icon} alt="" width={64} height={64} loading="lazy" className="badge-art" />
   ) : (
     <span className="badge-art badge-blank" aria-hidden="true" />
   );
-  return <span className={`badge${rare ? " is-rare" : ""}`}>{img}</span>;
+  return <span className={`badge${rarity(a.globalPct)}`}>{img}</span>;
 }
 
 type TrophyProps = { steamid: string; games: Game[]; art: Record<number, GameArtSet> };
@@ -64,7 +71,7 @@ export async function Trophies({ steamid, games, art }: TrophyProps) {
             {t.rarest.map((a) => (
               <li key={`${a.appid}-${a.apiName}`} className="case-item">
                 <Badge a={a} />
-                <span className="badge-text">
+                <span className="badge-plate">
                   <strong className="badge-name">{a.name}</strong>
                   <span className="badge-game">{a.gameName}</span>
                   <span className="badge-pct num">{fmtPct(a.globalPct)} of players</span>
@@ -146,7 +153,7 @@ export async function Trophies({ steamid, games, art }: TrophyProps) {
       <p className="footnote">
         Checked the {plural(data.scanned, "most played game")} with achievements
         {data.failed ? `; ${data.failed} couldn't be reached and will retry` : ""}. The export covers every played
-        game. Lit badges are achievements fewer than {RARE}% of players have.
+        game. Rarest unlocks are lit by rarity: a ring under {RARE}% of players, brighter under 5%, brightest under 2%.
       </p>
     </>
   );

@@ -1,10 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { Img } from "./Img";
 
 /* ---------- Horizontal bars: ranked categories, one series ---------- */
 
-export type BarRow = { key: string; label: string; value: number; valueLabel: string; details: string[] };
+export type BarRow = {
+  key: string;
+  label: string;
+  value: number;
+  valueLabel: string;
+  details: string[];
+  /** Cover of the game that anchors this row, drawn beside the label. */
+  cover?: (string | null)[];
+};
 
 export function BarChart({ rows, label }: { rows: BarRow[]; label: string }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -22,7 +31,12 @@ export function BarChart({ rows, label }: { rows: BarRow[]; label: string }) {
           onFocus={() => setHover(i)}
           onBlur={() => setHover(null)}
         >
-          <span className="bar-label">{r.label}</span>
+          <span className="bar-label">
+            {r.cover && (
+              <Img sources={r.cover} className="bar-cover" width={60} height={90} fallback={<span className="bar-cover" />} />
+            )}
+            <span className="bar-label-text">{r.label}</span>
+          </span>
           <span className="bar-track">
             <span className="bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
             <span className="bar-value num">{r.valueLabel}</span>
@@ -130,7 +144,11 @@ export function SegmentedBar({ segments, label }: { segments: Segment[]; label: 
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
             >
-              {share >= 0.12 && <span className="seg-label num">{Math.round(share * 100)}%</span>}
+              {share >= 0.12 && (
+                <span className="seg-label">
+                  {p.label} <span className="num">{Math.round(share * 100)}%</span>
+                </span>
+              )}
               {hover === i && (
                 <span className="tip seg-tip" aria-hidden="true">
                   <strong>{p.label}</strong>

@@ -22,6 +22,8 @@ export function PackOpener({ notStartedIds, triedIds }: { notStartedIds: number[
   const [pack, setPack] = useState<ShelfGame[]>([]);
   const [round, setRound] = useState(0);
   const timer = useRef<number | null>(null);
+  // Three covers from the pool show through the wrapper; the draw itself stays random.
+  const preview = useMemo(() => (includeTried ? [...notStarted, ...tried] : notStarted).slice(0, 3), [includeTried, notStarted, tried]);
   const pool = useMemo(() => (includeTried ? [...notStarted, ...tried] : notStarted), [includeTried, notStarted, tried]);
 
   const open = useCallback(() => {
@@ -96,14 +98,14 @@ export function PackOpener({ notStartedIds, triedIds }: { notStartedIds: number[
             disabled={stage === "opening" || pool.length === 0}
             aria-label="Tear open the pack"
           >
-            <Packet key={round} tearing={stage === "opening"} />
+            <Packet key={round} tearing={stage === "opening"} preview={preview} />
           </button>
         )}
         {stage !== "sealed" && (
           <ol className="pack-cards" key={`cards-${round}`}>
             {pack.map((g, i) => (
               <li key={g.appid} className="pack-card" style={{ ["--fan" as string]: FAN[i], ["--d" as string]: `${i * 90}ms` }}>
-                <span className={`cover pack-cover${g.minutes === 0 ? " is-sealed" : ""}`}>
+                <span className="cover pack-cover">
                   <CoverArt game={g} eager />
                 </span>
                 <span className="pack-card-body">
@@ -133,37 +135,30 @@ function pick(games: Map<number, ShelfGame>, ids: number[]) {
   return ids.map((id) => games.get(id)).filter((g): g is ShelfGame => Boolean(g));
 }
 
-/** The pack: a foil wrapper with crimped edges; the top strip tears away when opened. */
-function Packet({ tearing }: { tearing: boolean }) {
-  const crimp = (y: number, up: boolean) => {
-    let d = `M0 ${y}`;
-    for (let x = 0; x <= 220; x += 10) d += ` L${x + 5} ${up ? y - 6 : y + 6} L${x + 10} ${y}`;
-    return d;
-  };
+/**
+ * The pack: three of the pool's own covers, fanned under dark shrink-wrap.
+ * The perforated strip tears away first, then the wrap drops.
+ */
+function Packet({ tearing, preview }: { tearing: boolean; preview: ShelfGame[] }) {
   return (
-    <svg className={`packet ${tearing ? "is-tearing" : ""}`} viewBox="0 0 230 320" aria-hidden="true">
-      <defs>
-        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2a5b85" />
-          <stop offset="0.45" stopColor="#1a3550" />
-          <stop offset="0.7" stopColor="#3d7fb3" />
-          <stop offset="1" stopColor="#14263a" />
-        </linearGradient>
-      </defs>
-      <g className="packet-top">
-        <path d={`${crimp(8, true)} L230 34 L0 34 Z`} className="packet-wrap" />
-        <path d="M0 26 H230" className="packet-perf" strokeWidth="1.5" strokeDasharray="4 4" />
-      </g>
-      <g className="packet-body">
-        <path d={`M0 34 H230 V300 ${crimp(300, false).replace("M0 300", "")} L0 300 Z`} className="packet-wrap" />
-        <rect x="18" y="70" width="194" height="150" rx="4" className="packet-label" />
-        <ShelfMark x={30} y={88} size={34} />
-        <text x="30" y="148" className="packet-title">STEAMSHELF</text>
-        <text x="30" y="174" className="packet-sub">Backlog pack</text>
-        <text x="30" y="200" className="packet-sub dim">3 games inside</text>
-        <rect x="18" y="244" width="194" height="34" rx="3" className="packet-pull" />
-        <text x="115" y="266" textAnchor="middle" className="packet-strip">TEAR TO OPEN</text>
-      </g>
-    </svg>
+    <span className={`packet${tearing ? " is-tearing" : ""}`} aria-hidden="true">
+      <span className="packet-fan">
+        {preview.map((g, i) => (
+          <span key={g.appid} className="cover packet-cover" style={{ ["--i" as string]: i - (preview.length - 1) / 2 }}>
+            <CoverArt game={g} eager />
+          </span>
+        ))}
+      </span>
+      <span className="packet-wrap">
+        <span className="packet-strip">Tear to open</span>
+        <span className="packet-label">
+          <svg className="packet-mark" viewBox="0 0 21 15">
+            <ShelfMark />
+          </svg>
+          <strong className="packet-title">Backlog pack</strong>
+          <span className="packet-sub">3 games inside</span>
+        </span>
+      </span>
+    </span>
   );
 }
