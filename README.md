@@ -1,25 +1,25 @@
 # Steamshelf
 
-Your Steam library as a sticker album. Every game you own gets a numbered slot, ordered by hours played. Games you played are filled in and games you never launched stay empty, so the gap between what you collect and what you play shows at a glance.
+Your Steam library as a shelf you browse like a console. Your most played game fills the screen with its own art, and every game you own stands below it as a box cover: lit if you played it, still in the wrapper if you never did.
 
-![Steamshelf: 68 of 93 games started, with every game as a numbered slot](docs/screenshot.jpg)
+![Steamshelf: the most played game in the spotlight above a shelf of box covers](docs/screenshot.jpg)
 
 ## What it shows
 
-- **Checklist.** The whole library at once, shaded by how long you played: not started, tried, played, hooked, obsessed. Hover a slot for the game's art and hours. Click a slot to pin it with Play and Store links. The legend works as a filter.
-- **Most played.** The games that hold most of your hours, and how few games make up 80% of your playtime.
-- **Taste.** Hours by genre next to the genres of the games you own but never started.
-- **Lately.** The last two weeks, games by the year you last played them, and hours by platform (Windows, Mac, Linux, Steam Deck).
-- **Trophy page.** Your rarest achievements, how close each game is to 100%, and your latest unlocks.
-- **Open a pack.** Tear open a pack to get three random games from your backlog, each with its album number and a Play button.
+- **Spotlight.** The focused game's hero art, logo, rank, hours and last played, with Play (opens the Steam app) and Store page. Hover, focus or click any cover and the spotlight crossfades to that game.
+- **Shelves.** Most played, Lately, and Still sealed: the games you own but never started, dimmed under shrink-wrap.
+- **The whole shelf.** Every game as a cover, most played first. The playtime legend (not started, tried, played, hooked, obsessed) works as a filter, and arrow keys move across the wall.
+- **Taste and habits.** Hours by genre and the sealed pile by genre, each row anchored by a game's cover; games by the year you last played them; hours by device.
+- **Trophy case.** Your rarest achievements lit by rarity, how close each game is to 100%, and your latest unlocks.
+- **Booster pack.** Tear open a pack of your backlog and it deals three random never-started games, each with a Play button.
 - **Index.** Search and sort the whole library, then copy or download it as **JSON, Markdown or CSV**, with playtime, genres and every achievement included.
 - **Lookup.** Open anyone's public profile at `/u/<steamid or custom URL>`.
 
 Everything comes from the official Steam Web API and the Steam store. There is no sample or invented data.
 
 <p>
-  <img src="docs/pack.jpg" alt="An opened pack: three never-started games with their album numbers" width="62%">
-  <img src="docs/screenshot-mobile.jpg" alt="The checklist on a phone" width="24%">
+  <img src="docs/pack.jpg" alt="An opened booster pack: three never-started games dealt as box covers" width="62%">
+  <img src="docs/screenshot-mobile.jpg" alt="The spotlight and the Most played shelf on a phone" width="24%">
 </p>
 
 ## Run it locally
@@ -63,15 +63,15 @@ On Vercel:
 2. Add `STEAM_API_KEY` and `STEAM_ID` as environment variables.
 3. Deploy.
 
-The key stays on the server. The browser never sees it. The album refreshes every hour, and genres and store art are cached for a week to stay under the store's rate limit.
+The key stays on the server. The browser never sees it. The shelf refreshes every hour, and genres and library art are cached for weeks to stay under the store's rate limit.
 
 ## How it's built
 
 - **Next.js 16** (App Router, Cache Components with `use cache`), **React 19**, **TypeScript**.
 - All Steam calls go through the server (`src/lib/steam-api.ts`, `src/lib/album.ts`). Cached functions return result objects instead of throwing, so a failure is never cached into the page.
-- Newer games keep their art at hashed paths, so `/api/art/[appid]/[kind]` looks up the real URL in the store and redirects to it.
-- Charts are plain HTML and CSS, checked with a colorblind-safety validator. Every chart has visible labels, a legend and tooltips.
-- Keyboard: arrow keys move through the checklist, Enter pins a slot, Escape closes it. Reduced motion is respected.
+- Library art (covers, hero banners, headers) comes from the store's item service in batches of 50, which returns the real file paths, including the hashed ones newer games use.
+- Charts are plain HTML and CSS on the accent's blue ramp. Every chart has visible labels, a legend and tooltips, so colour is never the only cue.
+- Keyboard: Tab focuses a cover and puts it in the spotlight, arrow keys move across the whole shelf, Enter brings the spotlight back into view. Reduced motion is respected.
 - The design system is documented in [`DESIGN.md`](DESIGN.md) and the product brief in [`PRODUCT.md`](PRODUCT.md).
 
 Not affiliated with Valve or Steam. Game art and achievement icons belong to their publishers.
