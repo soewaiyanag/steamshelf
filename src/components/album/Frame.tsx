@@ -1,41 +1,13 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { LookupForm } from "./LookupForm";
-import { Wordmark } from "./SlotMark";
 
-const NAV = [
-  ["#checklist", "Checklist"],
-  ["#most-played", "Most played"],
-  ["#taste", "Taste"],
-  ["#lately", "Lately"],
-  ["#trophies", "Trophies"],
-  ["#packs", "Packs"],
-  ["#index", "Index"],
-] as const;
-
-export function Frame({ children, nav = true, lookup }: { children: ReactNode; nav?: boolean; lookup: boolean }) {
+/** Skip link, main and footer. Each view brings its own top bar, since only the album knows its owner. */
+export function Frame({ children, lookup }: { children: ReactNode; lookup: boolean }) {
   return (
     <>
       <a className="skip" href="#main">
-        Skip to the album
+        Skip to the shelf
       </a>
-      <header className="topbar">
-        <div className="shell topbar-inner">
-          <Link href="/" className="wordmark">
-            <Wordmark />
-            Steamshelf
-          </Link>
-          {nav && (
-            <nav className="topnav" aria-label="Album pages">
-              {NAV.map(([href, label]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-            </nav>
-          )}
-        </div>
-      </header>
       <main id="main">{children}</main>
       <footer className="footer">
         <div className="shell footer-inner">

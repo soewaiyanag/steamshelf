@@ -6,7 +6,7 @@ import { AlbumLoading, AlbumMessage } from "@/components/album/States";
 import { lookupAllowed, profileFromSegment } from "@/lib/album";
 
 export const metadata: Metadata = {
-  title: "A Steam library album · Steamshelf",
+  title: "A Steam shelf · Steamshelf",
 };
 
 export default function ProfilePage({ params }: PageProps<"/u/[id]">) {
@@ -24,7 +24,7 @@ async function Profile({ params }: { params: PageProps<"/u/[id]">["params"] }) {
   const profile = profileFromSegment(id);
   if (!profile) {
     return (
-      <AlbumMessage code="not-found" message="Opening other people's albums is turned off on this site." lookup={false} />
+      <AlbumMessage code="not-found" message="Opening other people's shelves is turned off on this site." lookup={false} />
     );
   }
   return <AlbumView input={profile} exportId={profile} />;

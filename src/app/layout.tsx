@@ -14,7 +14,7 @@ const text = Public_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Steamshelf: your Steam library as a sticker album",
+  title: "Steamshelf: a Steam library you browse like a console",
   description: "Every game in a Steam library: what gets played, what gets collected, and the achievements along the way.",
 };
 

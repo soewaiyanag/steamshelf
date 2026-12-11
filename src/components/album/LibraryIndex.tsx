@@ -3,17 +3,20 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { fmtMonth, fmtPlaytime } from "@/lib/format";
-import { storeUrl } from "@/lib/steam-images";
+import type { ShelfGame } from "@/lib/shelf";
+import { classicArt, storeUrl } from "@/lib/steam-images";
 import { TIERS } from "@/lib/stats";
 import type { Tier } from "@/lib/types";
-import type { ChecklistCell } from "./Checklist";
-import { GameArt } from "./GameArt";
+import { Img } from "./Img";
+import { useShelf } from "./Shelf";
 
 type SortKey = "n" | "name" | "minutes" | "lastPlayed";
 const PAGE = 25;
 const TIER_LABEL = Object.fromEntries(TIERS.map((t) => [t.tier, t.label.split(",")[0]])) as Record<Tier, string>;
 
-export function LibraryIndex({ cells }: { cells: ChecklistCell[] }) {
+export function LibraryIndex() {
+  const { games } = useShelf();
+  const cells = useMemo<ShelfGame[]>(() => [...games.values()], [games]);
   const [query, setQuery] = useState("");
   const [tier, setTier] = useState<Tier | "all">("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "n", dir: 1 });
@@ -73,7 +76,7 @@ export function LibraryIndex({ cells }: { cells: ChecklistCell[] }) {
             className="field"
             type="search"
             value={query}
-            placeholder="Search the album"
+            placeholder="Search the shelf"
             onChange={(e) => {
               setQuery(e.target.value);
               setShowAll(false);
@@ -103,7 +106,7 @@ export function LibraryIndex({ cells }: { cells: ChecklistCell[] }) {
 
       <div className="table-scroll">
         <table className="index-table">
-          <caption className="visually-hidden">Every game in the album with playtime</caption>
+          <caption className="visually-hidden">Every game on the shelf with playtime</caption>
           <thead>
             <tr>
               {header("n", "No.", "col-n")}
@@ -120,7 +123,14 @@ export function LibraryIndex({ cells }: { cells: ChecklistCell[] }) {
                 <td>
                   <a className="index-game" href={storeUrl(r.appid)} target="_blank" rel="noreferrer">
                     <span className="index-thumb">
-                      <GameArt appid={r.appid} name={r.name} kind="capsule" className="index-img" eager />
+                      <Img
+                        sources={[r.art.capsule, classicArt(r.appid).capsule]}
+                        className="index-img"
+                        width={231}
+                        height={87}
+                        eager
+                        fallback={<span className="index-img index-blank" />}
+                      />
                     </span>
                     <span className="index-name">
                       {r.name}

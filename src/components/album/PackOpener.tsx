@@ -3,21 +3,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, Play } from "lucide-react";
 import { fmtPlaytime, plural } from "@/lib/format";
+import type { ShelfGame } from "@/lib/shelf";
 import { playUrl, storeUrl } from "@/lib/steam-images";
 import { drawPack } from "@/lib/stats";
-import { GameArt } from "./GameArt";
-import { SlotMark } from "./SlotMark";
-
-export type PackGame = { appid: number; name: string; minutes: number; n: number };
+import { CoverArt, useShelf } from "./Shelf";
+import { ShelfMark } from "./SlotMark";
 
 type Stage = "sealed" | "opening" | "open";
 
-const FAN = ["-5deg", "0.5deg", "5deg"];
+const FAN = ["-6deg", "0deg", "6deg"];
 
-export function PackOpener({ notStarted, tried }: { notStarted: PackGame[]; tried: PackGame[] }) {
+export function PackOpener({ notStartedIds, triedIds }: { notStartedIds: number[]; triedIds: number[] }) {
+  const { games } = useShelf();
+  const notStarted = useMemo(() => pick(games, notStartedIds), [games, notStartedIds]);
+  const tried = useMemo(() => pick(games, triedIds), [games, triedIds]);
   const [includeTried, setIncludeTried] = useState(false);
   const [stage, setStage] = useState<Stage>("sealed");
-  const [pack, setPack] = useState<PackGame[]>([]);
+  const [pack, setPack] = useState<ShelfGame[]>([]);
   const [round, setRound] = useState(0);
   const timer = useRef<number | null>(null);
   const pool = useMemo(() => (includeTried ? [...notStarted, ...tried] : notStarted), [includeTried, notStarted, tried]);
@@ -35,7 +37,7 @@ export function PackOpener({ notStarted, tried }: { notStarted: PackGame[]; trie
   useEffect(() => {
     // Scroll to the pack first, then tear it open once the page has arrived.
     const onOpen = () => {
-      const section = document.getElementById("packs");
+      const section = document.getElementById("pack");
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!section || Math.abs(section.getBoundingClientRect().top) < 80) return open();
       let fired = false;
@@ -58,7 +60,7 @@ export function PackOpener({ notStarted, tried }: { notStarted: PackGame[]; trie
   }, []);
 
   if (notStarted.length + tried.length === 0) {
-    return <p className="lede">Every game in the album has real playtime. Nothing left in the wrapper.</p>;
+    return <p className="lede">Every game on the shelf has real playtime. Nothing left in the wrapper.</p>;
   }
 
   return (
@@ -101,18 +103,11 @@ export function PackOpener({ notStarted, tried }: { notStarted: PackGame[]; trie
           <ol className="pack-cards" key={`cards-${round}`}>
             {pack.map((g, i) => (
               <li key={g.appid} className="pack-card" style={{ ["--fan" as string]: FAN[i], ["--d" as string]: `${i * 90}ms` }}>
-                <span className="pack-slot">
-                  <span className="sticker">
-                    <GameArt appid={g.appid} name={g.name} kind="header" eager />
-                  </span>
+                <span className={`cover pack-cover${g.minutes === 0 ? " is-sealed" : ""}`}>
+                  <CoverArt game={g} eager />
                 </span>
                 <span className="pack-card-body">
-                  <span className="plate">
-                    <span className="number-badge" aria-label={`Slot ${g.n}`}>
-                      {g.n}
-                    </span>
-                    <strong className="plate-name condensed">{g.name}</strong>
-                  </span>
+                  <strong className="pack-card-name">{g.name}</strong>
                   <span className="pack-card-meta">
                     {g.minutes === 0 ? "Never started" : `Tried for ${fmtPlaytime(g.minutes)}`}
                   </span>
@@ -134,7 +129,11 @@ export function PackOpener({ notStarted, tried }: { notStarted: PackGame[]; trie
   );
 }
 
-/** The pack: flat printed wrapper with crimped edges; the top strip tears away when opened. */
+function pick(games: Map<number, ShelfGame>, ids: number[]) {
+  return ids.map((id) => games.get(id)).filter((g): g is ShelfGame => Boolean(g));
+}
+
+/** The pack: a foil wrapper with crimped edges; the top strip tears away when opened. */
 function Packet({ tearing }: { tearing: boolean }) {
   const crimp = (y: number, up: boolean) => {
     let d = `M0 ${y}`;
@@ -143,6 +142,14 @@ function Packet({ tearing }: { tearing: boolean }) {
   };
   return (
     <svg className={`packet ${tearing ? "is-tearing" : ""}`} viewBox="0 0 230 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2a5b85" />
+          <stop offset="0.45" stopColor="#1a3550" />
+          <stop offset="0.7" stopColor="#3d7fb3" />
+          <stop offset="1" stopColor="#14263a" />
+        </linearGradient>
+      </defs>
       <g className="packet-top">
         <path d={`${crimp(8, true)} L230 34 L0 34 Z`} className="packet-wrap" />
         <path d="M0 26 H230" className="packet-perf" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -150,10 +157,10 @@ function Packet({ tearing }: { tearing: boolean }) {
       <g className="packet-body">
         <path d={`M0 34 H230 V300 ${crimp(300, false).replace("M0 300", "")} L0 300 Z`} className="packet-wrap" />
         <rect x="18" y="70" width="194" height="150" rx="4" className="packet-label" />
-        <SlotMark x={30} y={86} size={9} />
+        <ShelfMark x={30} y={88} size={34} />
         <text x="30" y="148" className="packet-title">STEAMSHELF</text>
         <text x="30" y="174" className="packet-sub">Backlog pack</text>
-        <text x="30" y="200" className="packet-sub dim">3 stickers inside</text>
+        <text x="30" y="200" className="packet-sub dim">3 games inside</text>
         <rect x="18" y="244" width="194" height="34" rx="3" className="packet-pull" />
         <text x="115" y="266" textAnchor="middle" className="packet-strip">TEAR TO OPEN</text>
       </g>

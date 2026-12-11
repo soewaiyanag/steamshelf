@@ -2,8 +2,10 @@ import { Check } from "lucide-react";
 import { loadTrophies } from "@/lib/album";
 import { fmtDay, fmtInt, fmtPct, plural } from "@/lib/format";
 import { trophySummary } from "@/lib/stats";
-import type { Achievement, Game } from "@/lib/types";
-import { GameArt } from "./GameArt";
+import { classicArt } from "@/lib/steam-images";
+import type { Achievement, Game, GameArtSet } from "@/lib/types";
+import { Backlight } from "./Backlight";
+import { Img } from "./Img";
 
 const RARE = 10;
 /** Sets shown beside the latest unlocks; kept close to that list's length so the columns end together. */
@@ -16,17 +18,19 @@ function Badge({ a }: { a: Achievement }) {
   ) : (
     <span className="badge-art badge-blank" aria-hidden="true" />
   );
-  return <span className={`sticker badge-sticker${rare ? " is-highlight" : ""}`}>{img}</span>;
+  return <span className={`badge${rare ? " is-rare" : ""}`}>{img}</span>;
 }
 
-export async function Trophies({ steamid, games }: { steamid: string; games: Game[] }) {
+type TrophyProps = { steamid: string; games: Game[]; art: Record<number, GameArtSet> };
+
+export async function Trophies({ steamid, games, art }: TrophyProps) {
   const data = await loadTrophies(steamid, games);
   const t = trophySummary(data);
 
   if (data.scanned === 0 || data.sets.length === 0) {
     return (
       <header className="page-head">
-        <h2 id="trophies-title" className="display">Trophy page</h2>
+        <h2 id="trophies-title" className="display section-title">Trophy case</h2>
         <p className="lede">No achievements to show yet. Played games with achievements will fill this page.</p>
       </header>
     );
@@ -43,19 +47,22 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
         : "",
   ].join(" ");
 
+  const lit = t.sets.find((x) => art[x.appid]?.hero) ?? t.sets[0];
+
   return (
     <>
+      <Backlight art={art[lit.appid]} appid={lit.appid} />
       <header className="page-head">
-        <h2 id="trophies-title" className="display">Trophy page</h2>
+        <h2 id="trophies-title" className="display section-title">Trophy case</h2>
         <p className="lede">{lede}</p>
       </header>
 
       {t.rarest.length > 0 && (
         <>
           <h3 className="sub-head">Rarest unlocks</h3>
-          <ol className="badge-grid">
+          <ol className="case">
             {t.rarest.map((a) => (
-              <li key={`${a.appid}-${a.apiName}`} className="badge-item">
+              <li key={`${a.appid}-${a.apiName}`} className="case-item">
                 <Badge a={a} />
                 <span className="badge-text">
                   <strong className="badge-name">{a.name}</strong>
@@ -69,7 +76,7 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
       )}
 
       <div className="trophy-columns">
-        <div>
+        <div className="panel">
           <h3 className="sub-head">Sets</h3>
           <ul className="sets">
             {t.sets.slice(0, SET_ROWS).map((x) => {
@@ -77,7 +84,13 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
               return (
                 <li key={x.appid} className="set-row">
                   <span className="set-art">
-                    <GameArt appid={x.appid} name={x.name} kind="capsule" className="set-img" eager />
+                    <Img
+                      sources={[art[x.appid]?.header, classicArt(x.appid).header]}
+                      className="set-img"
+                      width={460}
+                      height={215}
+                      fallback={<span className="set-img set-blank" />}
+                    />
                   </span>
                   <span className="set-body">
                     <span className="set-name">{x.name}</span>
@@ -108,7 +121,7 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
           )}
         </div>
 
-        <div>
+        <div className="panel">
           <h3 className="sub-head">Latest unlocks</h3>
           <ol className="latest">
             {t.latest.map((a) => (
@@ -133,7 +146,7 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
       <p className="footnote">
         Checked the {plural(data.scanned, "most played game")} with achievements
         {data.failed ? `; ${data.failed} couldn't be reached and will retry` : ""}. The export covers every played
-        game. A blue outline marks achievements fewer than {RARE}% of players have.
+        game. Lit badges are achievements fewer than {RARE}% of players have.
       </p>
     </>
   );
@@ -142,7 +155,7 @@ export async function Trophies({ steamid, games }: { steamid: string; games: Gam
 export function TrophiesFallback() {
   return (
     <header className="page-head">
-      <h2 id="trophies-title" className="display">Trophy page</h2>
+      <h2 id="trophies-title" className="display section-title">Trophy case</h2>
       <p className="lede">Collecting achievements from Steam…</p>
     </header>
   );

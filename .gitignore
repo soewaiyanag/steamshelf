@@ -45,3 +45,6 @@ next-env.d.ts
 
 # impeccable review captures (contain personal data, regenerated on demand)
 /.impeccable/review
+
+# python bytecode from the ui-ux-pro-max skill scripts
+__pycache__/

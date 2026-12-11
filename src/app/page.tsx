@@ -8,7 +8,7 @@ export default function Home() {
   const owner = ownerProfile();
   const ready = hasApiKey() && owner;
   return (
-    <Frame nav={Boolean(ready)} lookup={lookupAllowed() && hasApiKey()}>
+    <Frame lookup={lookupAllowed() && hasApiKey()}>
       {ready ? (
         <Suspense fallback={<AlbumLoading />}>
           <AlbumView input={owner} exportId="me" />

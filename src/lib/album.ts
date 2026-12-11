@@ -5,8 +5,8 @@ import {
   type SteamErrorCode,
   fetchGameAchievements,
   fetchGenres,
-  fetchStoreArt,
-  type StoreArt,
+  fetchArtSets,
+  type GameArtSet,
   fetchOwnedGames,
   fetchProfile,
   mapLimit,
@@ -77,17 +77,28 @@ async function genresFor(appid: number): Promise<string[] | null> {
   }
 }
 
-/** Store art URLs for one app, cached for weeks. */
-export async function storeArtFor(appid: number): Promise<StoreArt | null> {
+/** Library art for one batch of apps, cached for weeks. */
+async function artBatch(appids: number[]): Promise<Record<number, GameArtSet>> {
   "use cache";
   try {
-    const art = await fetchStoreArt(appid);
+    const art = await fetchArtSets(appids);
     cacheLife("weeks");
     return art;
   } catch {
     cacheLife("minutes");
-    return null;
+    return {};
   }
+}
+
+const ART_BATCH = 50;
+
+/** Library art for every game. Missing entries fall back to classic CDN paths on the page. */
+export async function loadArt(appids: number[]): Promise<Record<number, GameArtSet>> {
+  const sorted = [...appids].sort((a, b) => a - b);
+  const batches: number[][] = [];
+  for (let i = 0; i < sorted.length; i += ART_BATCH) batches.push(sorted.slice(i, i + ART_BATCH));
+  const results = await mapLimit(batches, 3, artBatch);
+  return Object.assign({}, ...results.filter(Boolean));
 }
 
 export async function loadGenres(

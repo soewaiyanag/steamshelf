@@ -3,7 +3,9 @@
  * No framework imports, so it runs in Next.js server code and in plain Node scripts.
  * Never import this from client components: every call needs the private API key.
  */
-import type { Achievement, AchievementSet, Game, Profile } from "./types";
+import type { Achievement, AchievementSet, Game, GameArtSet, Profile } from "./types";
+
+export type { GameArtSet };
 
 const API = "https://api.steampowered.com";
 const STORE = "https://store.steampowered.com";
@@ -195,23 +197,52 @@ export async function fetchGenres(appid: number): Promise<string[]> {
   return (entry.data.genres ?? []).map((g) => g.description);
 }
 
-export type StoreArt = { header: string | null; capsule: string | null };
+const ASSET_CDN = "https://shared.akamai.steamstatic.com/store_item_assets/";
+
+type RawItems = {
+  response?: {
+    store_items?: {
+      appid?: number;
+      assets?: Record<string, string | number | undefined> & { asset_url_format?: string };
+    }[];
+  };
+};
 
 /**
- * The store's own art URLs. Newer apps keep art under hashed paths, so the
- * predictable CDN URL 404s for them; this is the fallback.
+ * Library art (2:3 cover, hero banner, header, small capsule) for up to ~50 apps in one call.
+ * Newer apps keep art under hashed paths, so guessing URLs 404s; the store's
+ * item service returns the real file names. No key needed.
  */
-export async function fetchStoreArt(appid: number): Promise<StoreArt | null> {
-  const url = new URL(`${STORE}/api/appdetails`);
-  url.searchParams.set("appids", String(appid));
-  url.searchParams.set("filters", "basic");
-  const data = await getJson<Record<string, { success: boolean; data?: { header_image?: string; capsule_image?: string } }>>(
-    url,
-    `art for app ${appid}`,
+export async function fetchArtSets(appids: number[]): Promise<Record<number, GameArtSet>> {
+  const url = new URL(`${API}/IStoreBrowseService/GetItems/v1/`);
+  url.searchParams.set(
+    "input_json",
+    JSON.stringify({
+      ids: appids.map((appid) => ({ appid })),
+      context: { language: "english", country_code: "US" },
+      data_request: { include_assets: true },
+    }),
   );
-  const entry = data[String(appid)];
-  if (!entry?.success || !entry.data) return null;
-  return { header: entry.data.header_image ?? null, capsule: entry.data.capsule_image ?? null };
+  const data = await getJson<RawItems>(url, `art for ${appids.length} apps`);
+  const out: Record<number, GameArtSet> = {};
+  for (const item of data.response?.store_items ?? []) {
+    const a = item.assets;
+    if (!item.appid || !a?.asset_url_format) continue;
+    const format = a.asset_url_format;
+    const file = (key: string) => {
+      const name = a[key];
+      return typeof name === "string" && name ? ASSET_CDN + format.replace("${FILENAME}", name) : null;
+    };
+    out[item.appid] = {
+      cover: file("library_capsule"),
+      hero: file("library_hero"),
+      header: file("header"),
+      capsule: file("small_capsule"),
+      // Logos aren't listed; the classic path still serves most of them.
+      logo: `${ASSET_CDN}steam/apps/${item.appid}/logo.png`,
+    };
+  }
+  return out;
 }
 
 /** Steam still returns some icons on its retired CDN host; the current host serves the same paths. */

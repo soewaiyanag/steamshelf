@@ -15,18 +15,18 @@ export async function Taste({ games }: { games: Game[] }) {
   const backlog = topBacklog[0]?.genre;
   const summary = played
     ? `Most hours go to ${played}${second ? ` and ${second}` : ""} games.${
-        backlog ? ` The unopened pile leans ${backlog === played ? `${backlog} too` : backlog}.` : ""
+        backlog ? ` The sealed pile leans ${backlog === played ? `${backlog} too` : backlog}.` : ""
       }`
     : "Genre data isn't available for these games yet.";
 
   return (
     <>
       <header className="page-head">
-        <h2 id="taste-title" className="display">Taste</h2>
+        <h2 id="taste-title" className="display section-title">Taste and habits</h2>
         <p className="lede">{summary}</p>
       </header>
-      <div className="card-pair">
-        <div className="info-card">
+      <div className="bento">
+        <div className="panel span-7">
           <h3>Hours by genre</h3>
           <p className="caption">Games with several genres count toward each one.</p>
           <BarChart
@@ -40,12 +40,12 @@ export async function Taste({ games }: { games: Game[] }) {
             }))}
           />
         </div>
-        <div className="info-card">
-          <h3>Not started, by genre</h3>
+        <div className="panel span-5">
+          <h3>Still sealed, by genre</h3>
           <p className="caption">Games owned with no playtime at all.</p>
           {topBacklog.length ? (
             <BarChart
-              label="Games not started, by genre"
+              label="Games never started, by genre"
               rows={topBacklog.map((x) => ({
                 key: x.genre,
                 label: x.genre,
@@ -59,7 +59,7 @@ export async function Taste({ games }: { games: Game[] }) {
           )}
         </div>
       </div>
-      <p className="footnote">
+      <p className="footnote bento-note">
         Genres come from the Steam store for {g.covered} of {plural(games.length, "game")}.
       </p>
     </>
@@ -70,12 +70,12 @@ export function TasteFallback() {
   return (
     <>
       <header className="page-head">
-        <h2 id="taste-title" className="display">Taste</h2>
+        <h2 id="taste-title" className="display section-title">Taste and habits</h2>
         <p className="lede">Looking up genres in the Steam store…</p>
       </header>
-      <div className="card-pair" aria-hidden="true">
-        <div className="info-card skeleton-card" />
-        <div className="info-card skeleton-card" />
+      <div className="bento" aria-hidden="true">
+        <div className="panel span-7 skeleton-card" />
+        <div className="panel span-5 skeleton-card" />
       </div>
     </>
   );

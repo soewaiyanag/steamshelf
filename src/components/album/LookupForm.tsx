@@ -23,7 +23,7 @@ export function LookupForm({ compact }: { compact?: boolean }) {
       }}
     >
       <label htmlFor={id} className={compact ? "visually-hidden" : "lookup-label"}>
-        Open another album
+        Open another shelf
       </label>
       <span className="lookup-row">
         <input

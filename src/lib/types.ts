@@ -65,3 +65,14 @@ export type AlbumData = {
   profile: Profile;
   games: Game[];
 };
+
+/** Library art for one app, as full URLs. */
+export type GameArtSet = {
+  /** 2:3 box art, 600x900. */
+  cover: string | null;
+  /** Wide library banner, 1920x620. */
+  hero: string | null;
+  header: string | null;
+  capsule: string | null;
+  logo: string | null;
+};
