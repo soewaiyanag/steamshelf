@@ -495,17 +495,17 @@ a:hover { text-decoration-color: var(--accent); }
 
 .bars { display: grid; gap: 0.15rem; margin-top: 1.25rem; }
 .bar-row {
-  position: relative; display: grid; grid-template-columns: minmax(8.5rem, 11.5rem) 1fr; align-items: center;
+  position: relative; display: grid; grid-template-columns: minmax(9.5rem, 12.5rem) 1fr; align-items: center;
   gap: 0.75rem; padding: 0.35rem 0.4rem; margin-inline: -0.4rem; border-radius: 6px; cursor: default;
 }
 .bar-row:hover, .bar-row:focus-visible { background: rgb(255 255 255 / 0.06); }
 .bar-label { display: flex; align-items: center; gap: 0.6rem; min-width: 0; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 .bar-label-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-cover { display: block; flex: none; width: 1.6rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; background: var(--raise); box-shadow: 0 4px 8px -4px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.2); }
+.bar-cover { display: block; flex: none; width: 2.5rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; background: var(--raise); box-shadow: 0 4px 8px -4px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.2); }
 .bar-track { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .bar-fill { height: 16px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--series); flex: none; max-width: calc(100% - 3.75rem); }
 .bar-value { font-size: 0.85rem; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
-.bar-tip { left: 11rem; bottom: calc(100% + 4px); }
+.bar-tip { left: 12rem; bottom: calc(100% + 4px); }
 
 .cols { margin-top: 1.25rem; }
 .cols-plot { position: relative; height: 12rem; margin-left: 2rem; }
@@ -647,6 +647,8 @@ a:hover { text-decoration-color: var(--accent); }
 .packet-title { font: 850 1.3rem/1.05 var(--font-display), sans-serif; font-stretch: 112%; color: var(--ink); }
 .packet-sub { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
 .packet.is-tearing .packet-strip { animation: tear-top 460ms var(--ease-out) forwards; transform-origin: 100% 100%; }
+.packet.is-tearing .packet-label { animation: label-out 160ms var(--ease-out) forwards; }
+@keyframes label-out { to { opacity: 0; transform: translateY(6px); } }
 .packet.is-tearing .packet-wrap { animation: drop-body 620ms 220ms cubic-bezier(0.5, 0, 0.75, 0) forwards; }
 .packet.is-tearing .packet-fan { animation: fan-out 500ms 300ms var(--ease-out) forwards; }
 @keyframes tear-top { to { transform: translate(28px, -46px) rotate(14deg); opacity: 0; } }
